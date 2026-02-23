@@ -1,11 +1,11 @@
 import { Language } from './types';
 
 export const GAME_WIDTH = 800;
-export const GAME_HEIGHT = 600;
+export const GAME_HEIGHT = 500;
 
-export const ROCKET_SPEED_MIN = 0.5;
-export const ROCKET_SPEED_MAX = 1.5;
-export const INTERCEPTOR_SPEED = 5;
+export const ROCKET_SPEED_MIN = 0.3;
+export const ROCKET_SPEED_MAX = 1.0;
+export const INTERCEPTOR_SPEED = 3.5;
 
 export const EXPLOSION_MAX_RADIUS = 35;
 export const EXPLOSION_GROW_SPEED = 1.5;

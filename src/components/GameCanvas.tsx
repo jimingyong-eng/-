@@ -70,9 +70,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ gameState, onScoreChange
 
     // 3 Turrets
     turretsRef.current = [
-      { id: 'turret-0', pos: { x: 40, y: GAME_HEIGHT - 30 }, active: true, missiles: 20, maxMissiles: 20 },
-      { id: 'turret-1', pos: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 30 }, active: true, missiles: 40, maxMissiles: 40 },
-      { id: 'turret-2', pos: { x: GAME_WIDTH - 40, y: GAME_HEIGHT - 30 }, active: true, missiles: 20, maxMissiles: 20 },
+      { id: 'turret-0', pos: { x: 60, y: GAME_HEIGHT - 30 }, active: true, missiles: 30, maxMissiles: 30 },
+      { id: 'turret-1', pos: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 30 }, active: true, missiles: 60, maxMissiles: 60 },
+      { id: 'turret-2', pos: { x: GAME_WIDTH - 60, y: GAME_HEIGHT - 30 }, active: true, missiles: 30, maxMissiles: 30 },
     ];
     
     lastSpawnTimeRef.current = performance.now();
@@ -335,34 +335,86 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ gameState, onScoreChange
       }
     });
 
-    // Draw Rockets
+    // Draw Rockets (Bombs)
     rocketsRef.current.forEach(rocket => {
+      ctx.save();
+      ctx.translate(rocket.pos.x, rocket.pos.y);
+      const angle = Math.atan2(rocket.target.y - rocket.start.y, rocket.target.x - rocket.start.x);
+      ctx.rotate(angle + Math.PI / 2);
+
+      // Trail
       ctx.strokeStyle = COLORS.rocket;
+      ctx.setLineDash([5, 5]);
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(rocket.start.x, rocket.start.y);
-      ctx.lineTo(rocket.pos.x, rocket.pos.y);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -20);
       ctx.stroke();
+      ctx.setLineDash([]);
 
+      // Bomb Body
       ctx.fillStyle = COLORS.rocket;
       ctx.beginPath();
-      ctx.arc(rocket.pos.x, rocket.pos.y, 2, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, 4, 7, 0, 0, Math.PI * 2);
       ctx.fill();
+
+      // Fins
+      ctx.beginPath();
+      ctx.moveTo(-4, 4);
+      ctx.lineTo(-7, 8);
+      ctx.lineTo(0, 5);
+      ctx.lineTo(7, 8);
+      ctx.lineTo(4, 4);
+      ctx.fill();
+
+      ctx.restore();
     });
 
-    // Draw Interceptors
+    // Draw Interceptors (Missiles)
     interceptorsRef.current.forEach(inter => {
+      ctx.save();
+      ctx.translate(inter.pos.x, inter.pos.y);
+      const angle = Math.atan2(inter.target.y - inter.start.y, inter.target.x - inter.start.x);
+      ctx.rotate(angle + Math.PI / 2);
+
+      // Trail
       ctx.strokeStyle = COLORS.interceptor;
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(inter.start.x, inter.start.y);
-      ctx.lineTo(inter.pos.x, inter.pos.y);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 15);
       ctx.stroke();
+
+      // Missile Body
+      ctx.fillStyle = COLORS.interceptor;
+      ctx.beginPath();
+      ctx.moveTo(0, -8); // Nose
+      ctx.lineTo(-3, 2);
+      ctx.lineTo(-3, 8);
+      ctx.lineTo(3, 8);
+      ctx.lineTo(3, 2);
+      ctx.closePath();
+      ctx.fill();
+
+      // Fins
+      ctx.fillStyle = '#ef4444'; // Red fins for contrast
+      ctx.beginPath();
+      ctx.moveTo(-3, 5);
+      ctx.lineTo(-6, 9);
+      ctx.lineTo(-3, 8);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(3, 5);
+      ctx.lineTo(6, 9);
+      ctx.lineTo(3, 8);
+      ctx.fill();
+
+      ctx.restore();
 
       // Target X
       ctx.strokeStyle = COLORS.interceptor;
-      ctx.lineWidth = 1;
-      const s = 4;
+      ctx.lineWidth = 2;
+      const s = 6;
       ctx.beginPath();
       ctx.moveTo(inter.target.x - s, inter.target.y - s);
       ctx.lineTo(inter.target.x + s, inter.target.y + s);
