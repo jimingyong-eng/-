@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# 瑞拉新星防御 (Ruila Nova Defense)
 
-# Run and deploy your AI Studio app
+一个基于 React + Vite + Tailwind CSS 构建的现代塔防游戏。
 
-This contains everything you need to run your app locally.
+## 部署到 Vercel
 
-View your app in AI Studio: https://ai.studio/apps/307f8d93-bba6-472e-a6bc-b36845f0cd49
+1. **上传到 GitHub**:
+   - 在 GitHub 上创建一个新的仓库。
+   - 将此代码推送到该仓库。
 
-## Run Locally
+2. **连接到 Vercel**:
+   - 登录 [Vercel](https://vercel.com)。
+   - 点击 "New Project"。
+   - 选择你的 GitHub 仓库。
 
-**Prerequisites:**  Node.js
+3. **配置环境变量**:
+   - 在 Vercel 的项目设置中，添加环境变量 `GEMINI_API_KEY`（如果需要使用 AI 功能）。
 
+4. **部署**:
+   - 点击 "Deploy"。Vercel 会自动识别 Vite 项目并进行构建。
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 本地开发
+
+```bash
+npm install
+npm run dev
+```
+
+## 构建生产版本
+
+```bash
+npm run build
+```
