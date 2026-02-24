@@ -43,7 +43,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ gameState, onScoreChange
     scoreRef.current = 0;
     onScoreChange(0);
     setRound(1);
-    rocketsToSpawnRef.current = 10;
+    rocketsToSpawnRef.current = 11;
     rocketsSpawnedRef.current = 0;
     isRoundTransitionRef.current = false;
     rocketsRef.current = [];
@@ -76,7 +76,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ gameState, onScoreChange
     ];
     
     lastSpawnTimeRef.current = performance.now();
-    spawnIntervalRef.current = 2000;
+    spawnIntervalRef.current = 1800;
   }, [onScoreChange]);
 
   const startNextRound = useCallback(() => {
@@ -94,8 +94,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ gameState, onScoreChange
     setTimeout(() => {
       setRound(prev => prev + 1);
       rocketsSpawnedRef.current = 0;
-      rocketsToSpawnRef.current += 5;
-      spawnIntervalRef.current = Math.max(400, 2000 - (round * 150));
+      rocketsToSpawnRef.current += 6;
+      spawnIntervalRef.current = Math.max(350, 1800 - (round * 165));
       isRoundTransitionRef.current = false;
     }, 2000);
   }, [onScoreChange, round]);
@@ -115,7 +115,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ gameState, onScoreChange
     if (targets.length === 0) return;
     
     const target = targets[Math.floor(Math.random() * targets.length)].pos;
-    const speedMultiplier = 1 + (round - 1) * 0.2;
+    const speedMultiplier = 1 + (round - 1) * 0.22;
     const speed = (ROCKET_SPEED_MIN + Math.random() * (ROCKET_SPEED_MAX - ROCKET_SPEED_MIN)) * speedMultiplier;
     
     rocketsRef.current.push({
